@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 
 [[package]]
@@ -753,7 +753,7 @@ requires-dist = [
     { name = "babel", specifier = ">=2.19" },
     { name = "fastapi", specifier = ">=0.168" },
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pydantic", specifier = ">=2.14" },
     { name = "pydantic-settings", specifier = ">=2.16" },
     { name = "pynacl", specifier = ">=1.6" },

@@ -1,0 +1,25 @@
+{
+  "id": "02e86ece-da84-4928-9c4c-3af11f89913b",
+  "schema_version": "0.1.0",
+  "created_at": "2026-10-10T08:15:00-03:00",
+  "country": "CL",
+  "setting": "school",
+  "technology_type": "cognitive_biometrics",
+  "evidence_tier": "duplicate",
+  "tier_history": [
+    {
+      "from": null,
+      "to": "T0",
+      "at": "2026-10-10T08:15:00-03:00",
+      "actor_role": "system"
+    },
+    {
+      "from": "T0",
+      "to": "duplicate",
+      "at": "2026-10-12T10:00:00-03:00",
+      "actor_role": "reviewer",
+      "justification": "Mismo curso y misma plataforma que un caso abierto."
+    }
+  ],
+  "x-fictional": true
+}

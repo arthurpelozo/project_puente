@@ -1,0 +1,57 @@
+{
+  "contact-data-at-root.json": {
+    "pointer": "",
+    "keyword": "additionalProperties",
+    "why": "Contact data has no field in the record; it belongs in the vault (H1)."
+  },
+  "contact-data-in-internal-block.json": {
+    "pointer": "/internal_only",
+    "keyword": "additionalProperties",
+    "why": "Not even the internal block may hold contact data (H1)."
+  },
+  "missing-evidence-tier.json": {
+    "pointer": "",
+    "keyword": "required",
+    "why": "Every record states its evidence tier."
+  },
+  "unknown-tier.json": {
+    "pointer": "/evidence_tier",
+    "keyword": "enum",
+    "why": "Tiers stop at T5."
+  },
+  "duplicate-without-target.json": {
+    "pointer": "",
+    "keyword": "required",
+    "why": "A duplicate must point at the case it duplicates."
+  },
+  "in-scope-without-technology-type.json": {
+    "pointer": "",
+    "keyword": "required",
+    "why": "T1 means a reviewer confirmed the technology, so technology_type is required."
+  },
+  "country-name-instead-of-code.json": {
+    "pointer": "/country",
+    "keyword": "pattern",
+    "why": "Countries are ISO 3166-1 alpha-2 codes."
+  },
+  "created-at-without-offset.json": {
+    "pointer": "/created_at",
+    "keyword": "format",
+    "why": "Timestamps need a UTC offset."
+  },
+  "neuro-disclosure-not-in-list.json": {
+    "pointer": "/x-puente-neuro/data_flows/0/disclosed_to_person/inferred_states",
+    "keyword": "enum",
+    "why": "Disclosure is yes, no or unknown."
+  },
+  "harm-code-not-in-taxonomy.json": {
+    "pointer": "/harm_types/0",
+    "keyword": "taxonomy",
+    "why": "Passes the schema (draft codes are not a closed enum) but the code is not in taxonomy/harm_types.yaml."
+  },
+  "organization-points-at-missing-product.json": {
+    "pointer": "/organizations/1/products/0",
+    "keyword": "reference",
+    "why": "Passes the schema; the product ref does not exist in the record."
+  }
+}

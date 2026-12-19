@@ -1,0 +1,42 @@
+# Where the case happened. Assigned by a reviewer. The codes are the enum of
+# `setting` in the core schema.
+taxonomy: settings
+version: 0.1.0
+status: draft
+description: >-
+  Social setting in which the person met the technology. The design lists seven
+  settings; `other` is added so that a reviewer never has to force a case into
+  the wrong one.
+sources:
+  - ref: design
+    citation: docs/design.md, section 5.2 (Setting)
+    verified: true
+    retrieved: "2026-12-19"
+terms:
+  - code: school
+    label: { es: Establecimiento educacional, en: School }
+    source: { ref: design, locator: "5.2" }
+  - code: workplace
+    label: { es: Lugar de trabajo, en: Workplace }
+    source: { ref: design, locator: "5.2" }
+  - code: health
+    label: { es: Salud, en: Health care }
+    source: { ref: design, locator: "5.2" }
+  - code: consumer
+    label: { es: Consumo, en: Consumer }
+    source: { ref: design, locator: "5.2" }
+  - code: public_space
+    label: { es: Espacio público, en: Public space }
+    source: { ref: design, locator: "5.2" }
+  - code: online_platform
+    label: { es: Plataforma en línea, en: Online platform }
+    source: { ref: design, locator: "5.2" }
+  - code: state_service
+    label: { es: Servicio del Estado, en: State service }
+    source: { ref: design, locator: "5.2" }
+  - code: other
+    label: { es: Otro, en: Other }
+    description:
+      es: Agregado por Puente; no está en la lista de la especificación.
+      en: Added by Puente; not in the design's list.
+    source: { ref: design, locator: "5.2 (extended)" }

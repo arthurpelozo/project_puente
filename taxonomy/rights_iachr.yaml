@@ -1,0 +1,92 @@
+# DRAFT until decision D2. Articles of the American Convention on Human Rights
+# (Pact of San José) that a case may involve. A code is a reviewer's
+# suggestion, not a legal finding.
+#
+# VERIFY: the article numbers and working labels below have not been checked
+# against the official text. On 19 Dec 2026 the OAS treaty pages answered
+# automated requests with a bot challenge (HTTP 403). Before this file leaves
+# draft, someone must copy the official Spanish title and paragraph 1 of each
+# article into `official_text`, set `verified: true` and record the date.
+taxonomy: rights_iachr
+version: 0.1.0
+status: draft
+open_decision: D2
+description: >-
+  Inter-American human rights standard that applies to Chile. Listed with the
+  Chilean constitutional codes so that a case can cite both levels.
+sources:
+  - ref: design
+    citation: docs/design.md, section 5.2 (Rights potentially involved)
+    verified: true
+    retrieved: "2026-12-19"
+  - citation: >-
+      Organization of American States. American Convention on Human Rights
+      "Pact of San José, Costa Rica" (B-32), 1969.
+    url: https://www.oas.org/dil/esp/tratados_b-32_convencion_americana_sobre_derechos_humanos.htm
+    verified: false
+    note: TODO(VERIFY) the OAS site refused automated access (HTTP 403) on 2026-12-19.
+terms:
+  - code: achr.1
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 1
+    label:
+      es: Obligación de respetar los derechos sin discriminación (art. 1)
+      en: Obligation to respect rights without discrimination (art. 1)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.5
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 5
+    label:
+      es: Integridad personal (art. 5)
+      en: Personal integrity (art. 5)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.11
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 11
+    label:
+      es: Honra, dignidad y vida privada (art. 11)
+      en: Honour, dignity and private life (art. 11)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.12
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 12
+    label:
+      es: Libertad de conciencia (art. 12)
+      en: Freedom of conscience (art. 12)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.13
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 13
+    label:
+      es: Libertad de pensamiento y de expresión (art. 13)
+      en: Freedom of thought and expression (art. 13)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.19
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 19
+    label:
+      es: Derechos de niños, niñas y adolescentes (art. 19)
+      en: Rights of the child (art. 19)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.24
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 24
+    label:
+      es: Igualdad ante la ley (art. 24)
+      en: Equality before the law (art. 24)
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: achr.25
+    instrument: Convención Americana sobre Derechos Humanos
+    article: art. 25
+    label:
+      es: Protección judicial (art. 25)
+      en: Judicial protection (art. 25)
+    verified: false
+    official_text: TODO(VERIFY)

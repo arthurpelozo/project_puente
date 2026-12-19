@@ -1,0 +1,143 @@
+{
+  "id": "d3432253-abd0-4f2a-9cf6-b1b0d24fee9c",
+  "schema_version": "0.1.0",
+  "created_at": "2026-09-14T10:05:00-03:00",
+  "title_public": "Cintillo EEG de consumo conserva registros cerebrales tras eliminar la cuenta",
+  "summary_public": "Una persona usó durante varios meses un cintillo EEG vendido para meditación. Al eliminar su cuenta en la aplicación, solicitó el borrado de sus registros. La política de privacidad revisada permite conservar las grabaciones para entrenar modelos, y la empresa confirmó por escrito que no las había borrado.",
+  "occurred_on": "2026-06",
+  "country": "CL",
+  "region": "CL-RM",
+  "setting": "consumer",
+  "technology_type": "consumer_neurotech",
+  "ai_involvement": [
+    "failure_to_comply_with_legal_frameworks"
+  ],
+  "harm_types": [
+    "interpersonal.privacy_violation",
+    "interpersonal.loss_of_agency"
+  ],
+  "rights": [
+    "cl.cpr.19.1.neurorights",
+    "cl.cpr.19.4",
+    "achr.11"
+  ],
+  "products": [
+    {
+      "ref": "cintillo",
+      "name": "Cintillo EjemploEEG (ficticio)",
+      "version": "2"
+    }
+  ],
+  "organizations": [
+    {
+      "ref": "neuroejemplo",
+      "name": "NeuroEjemplo SpA (ficticia)",
+      "roles": [
+        "developer",
+        "seller"
+      ],
+      "products": [
+        "cintillo"
+      ]
+    }
+  ],
+  "public_sources": [
+    {
+      "kind": "vendor_statement",
+      "url": "https://example.org/neuroejemplo/politica-de-privacidad",
+      "title": "Política de privacidad (documento ficticio)",
+      "accessed_on": "2026-10-02"
+    }
+  ],
+  "evidence_tier": "T3",
+  "tier_history": [
+    {
+      "from": null,
+      "to": "T0",
+      "at": "2026-09-14T10:05:00-03:00",
+      "actor_role": "system"
+    },
+    {
+      "from": "T0",
+      "to": "T1",
+      "at": "2026-09-16T09:30:00-03:00",
+      "actor_role": "reviewer",
+      "justification": "Dispositivo EEG de consumo; posible daño a la privacidad mental."
+    },
+    {
+      "from": "T1",
+      "to": "T2",
+      "at": "2026-09-30T16:00:00-03:00",
+      "actor_role": "reviewer",
+      "justification": "Capturas de la aplicación y correo de la empresa revisados."
+    },
+    {
+      "from": "T2",
+      "to": "T3",
+      "at": "2026-10-20T12:00:00-03:00",
+      "actor_role": "lawyer",
+      "justification": "La política de privacidad pública corrobora la conservación de grabaciones."
+    }
+  ],
+  "internal_only": {
+    "submission_ids": [
+      "a1f8b97a-1d60-44c8-b50a-08c826cc0849"
+    ],
+    "reviewer_notes": "Caso ficticio de ejemplo para el formato.",
+    "right_of_reply": [
+      {
+        "organization_ref": "neuroejemplo",
+        "requested_on": "2026-10-21",
+        "status": "pending"
+      }
+    ],
+    "consents": [
+      {
+        "purpose": "review",
+        "granted_at": "2026-09-14T10:05:00-03:00"
+      },
+      {
+        "purpose": "aggregate_statistics",
+        "granted_at": "2026-09-14T10:05:00-03:00"
+      }
+    ]
+  },
+  "x-puente-neuro": {
+    "extension_version": "0.1.0",
+    "data_flows": [
+      {
+        "product_ref": "cintillo",
+        "signal_modality": "eeg",
+        "derived_features": [
+          "band_power"
+        ],
+        "inferred_states": [
+          "attention",
+          "stress"
+        ],
+        "downstream_uses": [
+          "model_training"
+        ],
+        "disclosed_to_person": {
+          "signal": "yes",
+          "derived_features": "unknown",
+          "inferred_states": "yes",
+          "downstream_uses": "no"
+        },
+        "consent_basis_claimed_by_vendor": {
+          "stated": "yes",
+          "description": "La empresa invoca la aceptación de los términos de uso al crear la cuenta."
+        },
+        "retention_known": false,
+        "retention_notes": "La política no fija un plazo y permite conservar grabaciones después de eliminar la cuenta.",
+        "third_party_recipients": [
+          {
+            "description": "Proveedor de almacenamiento en la nube"
+          }
+        ],
+        "inference_validity_concern": "La aplicación muestra un 'índice de calma' sin explicar cómo se calcula ni con qué validación."
+      }
+    ]
+  },
+  "x-fictional": true
+}

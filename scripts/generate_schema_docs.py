@@ -1,0 +1,213 @@
+"""Write schema/README.md from the schema and taxonomy files.
+
+Usage: uv run python scripts/generate_schema_docs.py [--check]
+
+The field reference is generated so that it cannot drift from the schema: the
+descriptions live once, in the JSON Schema files, and the code lists once, in
+taxonomy/. With --check the script writes nothing and exits 1 if the file on
+disk differs from what it would write; tests/unit/test_schema_docs.py runs it.
+"""
+
+from __future__ import annotations
+
+import sys
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+from typing import Any
+
+import schema_tools as st
+
+OUTPUT = st.SCHEMA_DIR / "README.md"
+
+VISIBILITY = {
+    "public": "may appear in public outputs, which are aggregates only (rule H5)",
+    "restricted": (
+        "names a product, organization or source; may be published only for cases at T3 "
+        "or above after a right-of-reply check (rule H4)"
+    ),
+    "internal": "never leaves the system in a public output",
+}
+
+
+def cell(text: str) -> str:
+    """Make text safe inside a Markdown table cell."""
+    return " ".join(text.split()).replace("|", "\\|")
+
+
+def taxonomy_keys(node: dict[str, Any]) -> list[str]:
+    keys = node.get("x-puente-taxonomy")
+    if keys is None:
+        return []
+    return [keys] if isinstance(keys, str) else list(keys)
+
+
+def anchor(key: str) -> str:
+    return "codes-" + key.replace("/", "-").replace("_", "-").lower()
+
+
+def type_of(node: dict[str, Any], root: dict[str, Any]) -> str:
+    node = st.resolve(node, root)
+    if "const" in node:
+        return f'`"{node["const"]}"`'
+    if "oneOf" in node:
+        return " or ".join(type_of(option, root) for option in node["oneOf"])
+    keys = taxonomy_keys(node)
+    if keys:
+        links = ", ".join(f"[{key}](#{anchor(key)})" for key in keys)
+        kind = "array of codes" if node.get("type") == "array" else "code"
+        return f"{kind} from {links}"
+    if "enum" in node:
+        return "one of " + ", ".join(f"`{value}`" for value in node["enum"])
+    ref = node.get("$ref")
+    if isinstance(ref, str) and not ref.startswith("#"):
+        return "object, see [the extension](#extension-x-puente-neuro)"
+    kind = node.get("type", "any")
+    if kind == "array":
+        items = node.get("items", {})
+        if "enum" in items:
+            return "array of " + ", ".join(f"`{value}`" for value in items["enum"])
+        return f"array of {type_of(items, root)}"
+    if kind == "null":
+        return "null"
+    detail = node.get("format") or (
+        "pattern `" + node["pattern"] + "`" if "pattern" in node else ""
+    )
+    return f"{kind} ({detail})" if detail else str(kind)
+
+
+def field_table(fields: Iterable[st.Field], root: dict[str, Any]) -> Iterator[str]:
+    yield "| Field | Type | Required | Visibility | Description |"
+    yield "|---|---|---|---|---|"
+    for field in fields:
+        node = st.resolve(field.node, root)
+        if node.get("type") == "array" and isinstance(node.get("items"), dict):
+            node = {**node, "items": st.resolve(node["items"], root)}
+        yield (
+            f"| `{field.path}` | {cell(type_of(node, root))} | {'yes' if field.required else ''} "
+            f"| {node.get('x-puente-visibility', '')} | {cell(node.get('description', ''))} |"
+        )
+
+
+def code_lists(keys: list[str]) -> Iterator[str]:
+    for key in keys:
+        name, _, layer = key.partition("/")
+        data = st.taxonomies()[name]
+        title = f"`taxonomy/{name}.yaml`" + (f", layer {layer}" if layer else "")
+        yield f'<a id="{anchor(key)}"></a>'
+        yield ""
+        yield f"### {key}"
+        yield ""
+        status = f"Source file {title}. Status: **{data['status']}**"
+        if "open_decision" in data:
+            status += f", until open decision {data['open_decision']} is settled"
+        yield status + ". " + cell(data["description"])
+        yield ""
+        terms = st.taxonomy_terms(key)
+        has_verified = any("verified" in term for term in terms)
+        last = "Checked against the official text" if has_verified else "Source"
+        yield f"| Code | Español | English | {last} |"
+        yield "|---|---|---|---|"
+        for term in terms:
+            if has_verified:
+                extra = "yes" if term.get("verified") else "no, TODO(VERIFY)"
+            else:
+                source = term.get("source")
+                extra = f"{source['ref']} {source['locator']}" if source else ""
+            label = term["label"]
+            yield (
+                f"| `{term['code']}` | {cell(label['es'])} | {cell(label['en'])} | {cell(extra)} |"
+            )
+        yield ""
+
+
+def referenced_taxonomies() -> list[str]:
+    keys: list[str] = []
+    for field in st.all_fields().values():
+        for key in taxonomy_keys(field.node):
+            if key not in keys:
+                keys.append(key)
+    return keys
+
+
+def render() -> str:
+    core, neuro = st.core_schema(), st.neuro_schema()
+    lines = [
+        "<!-- Generated by scripts/generate_schema_docs.py from the schema and taxonomy files.",
+        "     Edit those files, then run: uv run python scripts/generate_schema_docs.py -->",
+        "",
+        "# Puente Incident Record v0.1",
+        "",
+        core["description"],
+        "",
+        "The format is JSON Schema 2020-12, licensed CC BY 4.0 (provisional, decision D6). "
+        "The files in this directory:",
+        "",
+        "- `puente-incident.v0.1.schema.json`: the core record.",
+        "- `puente-neuro-extension.v0.1.schema.json`: the neural and cognitive data "
+        "extension, used under `x-puente-neuro`.",
+        "- `examples/valid/` and `examples/invalid/`: example records, all fictional "
+        '(each carries `"x-fictional": true`). '
+        "`examples/invalid/expected-errors.json` says why each invalid example fails.",
+        "",
+        "JSON Schema covers shape and closed lists. Two things need a second pass: draft code "
+        "lists that are deliberately not enums (harm types, rights, derived features), and "
+        "references between parts of a record. `scripts/schema_tools.py` runs both passes:",
+        "",
+        "```",
+        "uv run python scripts/schema_tools.py validate record.json",
+        "```",
+        "",
+        "The mapping to the OECD common reporting framework for AI incidents is in "
+        "`mappings/oecd_crf.yaml`; the 29 OECD criteria are transcribed, with page "
+        "references, in `docs/standards/oecd-crf-criteria.md`.",
+        "",
+        "## Visibility",
+        "",
+        "Every field carries `x-puente-visibility`, read by the export code:",
+        "",
+        *(f"- `{level}`: {text}." for level, text in VISIBILITY.items()),
+        "",
+        "## Core record",
+        "",
+        *field_table(st.walk(core), core),
+        "",
+        "Properties whose names start with `x-` are extensions. Unknown extensions are "
+        "accepted and treated as internal.",
+        "",
+        '<a id="extension-x-puente-neuro"></a>',
+        "",
+        "## Extension: x-puente-neuro",
+        "",
+        neuro["description"],
+        "",
+        *field_table(st.walk(neuro, "x-puente-neuro."), neuro),
+        "",
+        "## Code lists",
+        "",
+        "Every list is a draft. Labels are Spanish first, the source language of the user "
+        "interface.",
+        "",
+        *code_lists(referenced_taxonomies()),
+    ]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main(argv: list[str]) -> int:
+    text = render()
+    if argv == ["--check"]:
+        if OUTPUT.read_text(encoding="utf-8") != text:
+            print(f"{OUTPUT} is out of date; run scripts/generate_schema_docs.py", file=sys.stderr)
+            return 1
+        return 0
+    if argv:
+        print(__doc__.strip().splitlines()[2], file=sys.stderr)
+        return 2
+    OUTPUT.write_text(text, encoding="utf-8")
+    print(
+        f"wrote {OUTPUT.relative_to(Path.cwd()) if OUTPUT.is_relative_to(Path.cwd()) else OUTPUT}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

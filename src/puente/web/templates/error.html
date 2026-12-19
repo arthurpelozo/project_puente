@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Error %(code)s", code=status_code) }} · Puente{% endblock %}
+{% block content %}
+<h1>
+{%- if status_code == 404 -%}
+  {{ _("No encontramos esta página") }}
+{%- elif status_code == 405 -%}
+  {{ _("Esta acción no está permitida aquí") }}
+{%- elif status_code >= 500 -%}
+  {{ _("Algo falló de nuestro lado") }}
+{%- else -%}
+  {{ _("No pudimos completar tu solicitud") }}
+{%- endif -%}
+</h1>
+<p class="status-code">{{ _("Código de error: %(code)s", code=status_code) }}</p>
+{% if status_code >= 500 %}
+<p>{{ _("Intenta de nuevo en unos minutos.") }}</p>
+{% else %}
+<p>{{ _("Revisa la dirección o vuelve al inicio.") }}</p>
+{% endif %}
+<p><a href="/">{{ _("Volver al inicio") }}</a></p>
+{% endblock %}

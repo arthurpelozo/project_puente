@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  lint:
+    name: Lint and types
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff format --check
+      - run: uv run ruff check --output-format github
+      - name: mypy (strict on src, tests and scripts)
+        run: uv run mypy
+
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: puente_admin
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: puente_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U puente_admin -d puente_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      PUENTE_TEST_ADMIN_DATABASE_URL: postgresql+psycopg://puente_admin:ci-only-password@localhost:5432/puente_test
+      # Fail when a hard rule due by the current phase has no passing test.
+      PUENTE_ENFORCE_HARD_RULES: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pytest --cov --cov-report=term
+
+  policy:
+    name: Third parties, code scan, dependency audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Rule H2, no third-party references in shipped code
+        run: uv run python scripts/check_third_party.py
+      - name: bandit
+        run: uv run bandit -c pyproject.toml -r src scripts -q
+      - name: pip-audit (runtime dependencies, hashes required)
+        run: |
+          uv export --locked --no-dev --no-emit-project --format requirements-txt -o requirements-audit.txt
+          uv run pip-audit --strict --disable-pip --require-hashes -r requirements-audit.txt
+
+  compose:
+    name: Compose smoke test
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - name: Spanish placeholder page with the security headers
+        run: |
+          curl -fsS -D headers.txt -o home.html http://127.0.0.1:8000/
+          grep -q '<html lang="es-CL">' home.html
+          grep -q 'Esto es un prototipo.' home.html
+          grep -qi "^content-security-policy: default-src 'self'" headers.txt
+      - name: Rule H3 inside the shipped image
+        run: |
+          curl -fsS -o /dev/null -A "ci-canary-agent" -H "X-Forwarded-For: 203.0.113.5" \
+            "http://127.0.0.1:8000/reportar/?paso=1"
+          docker compose logs app > app.log
+          grep -q '"GET /reportar/ HTTP' app.log
+          if grep -E '203\.0\.113\.5|ci-canary-agent|paso=1' app.log; then
+            echo "intake request leaked client data into the log" >&2
+            exit 1
+          fi
+      - if: always()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v

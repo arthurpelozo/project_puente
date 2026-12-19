@@ -1,0 +1,104 @@
+{
+  "id": "2d4bb38f-7fb8-4361-93bc-a8cb74b8fd8e",
+  "schema_version": "0.1.0",
+  "created_at": "2026-10-08T19:40:00-03:00",
+  "title_public": "Plataforma escolar marca a estudiantes como distraídos mediante la cámara",
+  "summary_public": "Una apoderada informa que la plataforma de clases en línea del colegio envía a los docentes un puntaje de 'distracción' de cada estudiante, calculado con la cámara. La familia no fue informada de ese cálculo.",
+  "occurred_on": "2026-09",
+  "country": "CL",
+  "region": "CL-BI",
+  "setting": "school",
+  "technology_type": "cognitive_biometrics",
+  "ai_involvement": [
+    "direct_cause"
+  ],
+  "harm_types": [
+    "interpersonal.privacy_violation",
+    "allocative.opportunity_loss"
+  ],
+  "rights": [
+    "achr.19",
+    "cl.cpr.19.4"
+  ],
+  "affected_groups": [
+    "minor",
+    "student"
+  ],
+  "products": [
+    {
+      "ref": "plataforma",
+      "name": "Plataforma AtentaEjemplo (ficticia)"
+    }
+  ],
+  "organizations": [
+    {
+      "ref": "eduejemplo",
+      "name": "EduEjemplo Ltda. (ficticia)",
+      "roles": [
+        "developer"
+      ],
+      "products": [
+        "plataforma"
+      ]
+    },
+    {
+      "ref": "colegio",
+      "name": "Colegio Ficticio del Sur",
+      "roles": [
+        "deployer"
+      ],
+      "products": [
+        "plataforma"
+      ]
+    }
+  ],
+  "evidence_tier": "T2",
+  "tier_history": [
+    {
+      "from": null,
+      "to": "T0",
+      "at": "2026-10-08T19:40:00-03:00",
+      "actor_role": "system"
+    },
+    {
+      "from": "T0",
+      "to": "T1",
+      "at": "2026-10-09T11:00:00-03:00",
+      "actor_role": "reviewer"
+    },
+    {
+      "from": "T1",
+      "to": "T2",
+      "at": "2026-10-23T15:20:00-03:00",
+      "actor_role": "reviewer",
+      "justification": "Captura del panel docente con el puntaje revisada."
+    }
+  ],
+  "x-puente-neuro": {
+    "extension_version": "0.1.0",
+    "data_flows": [
+      {
+        "product_ref": "plataforma",
+        "signal_modality": "eye_tracking",
+        "derived_features": [
+          "gaze_fixations",
+          "blink_rate"
+        ],
+        "inferred_states": [
+          "attention"
+        ],
+        "downstream_uses": [
+          "score_to_school"
+        ],
+        "disclosed_to_person": {
+          "signal": "no",
+          "derived_features": "no",
+          "inferred_states": "maybe",
+          "downstream_uses": "no"
+        },
+        "retention_known": false
+      }
+    ]
+  },
+  "x-fictional": true
+}

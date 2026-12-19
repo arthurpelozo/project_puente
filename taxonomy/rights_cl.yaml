@@ -1,0 +1,71 @@
+# DRAFT until decision D2. Rights under the Chilean Constitution that a case
+# may involve. A code says "a reviewer thinks this right may be involved"; it
+# is not a legal finding.
+#
+# VERIFY: none of the constitutional text below has been read from the primary
+# source yet. On 19 Dec 2026 the BCN (Biblioteca del Congreso Nacional) answered
+# automated requests with HTTP 401, so the article numbers and working labels
+# come from docs/design.md section 5.2 and reference [L1]. Before this file
+# leaves draft, someone must copy the official text of each numeral into
+# `official_text`, set `verified: true` and record the date.
+taxonomy: rights_cl
+version: 0.1.0
+status: draft
+open_decision: D2
+description: >-
+  Article 19 of the Constitución Política de la República de Chile: N°1
+  (physical and psychological integrity, including the 2021 paragraph on
+  brain activity), N°2 (equality before the law) and N°4 (private life).
+sources:
+  - ref: design
+    citation: docs/design.md, section 5.2 (Rights potentially involved)
+    verified: true
+    retrieved: "2026-12-19"
+  - ref: L1
+    citation: >-
+      Ley N° 21.383, modifica la Carta Fundamental para establecer el desarrollo
+      científico y tecnológico al servicio de las personas. Diario Oficial,
+      25 Oct 2021.
+    url: https://www.bcn.cl/leychile/navegar?idNorma=1166983
+    verified: false
+    note: TODO(VERIFY) BCN refused automated access (HTTP 401) on 2026-12-19.
+terms:
+  - code: cl.cpr.19.1
+    instrument: Constitución Política de la República de Chile
+    article: art. 19 N°1
+    label:
+      es: Integridad física y psíquica (art. 19 N°1)
+      en: Physical and psychological integrity (art. 19 No. 1)
+    source: { ref: design, locator: "5.2" }
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: cl.cpr.19.1.neurorights
+    instrument: Constitución Política de la República de Chile
+    article: art. 19 N°1, paragraph added by Ley 21.383
+    label:
+      es: Desarrollo científico y tecnológico al servicio de las personas; actividad cerebral e información proveniente de ella (art. 19 N°1, Ley 21.383)
+      en: Scientific and technological development at the service of people; brain activity and information derived from it (art. 19 No. 1, Ley 21.383)
+    source: { ref: L1, locator: "artículo único" }
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: cl.cpr.19.2
+    instrument: Constitución Política de la República de Chile
+    article: art. 19 N°2
+    label:
+      es: Igualdad ante la ley (art. 19 N°2)
+      en: Equality before the law (art. 19 No. 2)
+    source: { ref: design, locator: "5.2" }
+    verified: false
+    official_text: TODO(VERIFY)
+  - code: cl.cpr.19.4
+    instrument: Constitución Política de la República de Chile
+    article: art. 19 N°4
+    label:
+      es: Vida privada (art. 19 N°4)
+      en: Private life (art. 19 No. 4)
+    description:
+      es: Revisar si el texto vigente separa la protección de datos personales en una mención propia que convenga codificar aparte.
+      en: Check whether the current text names personal data protection separately, in which case it may deserve its own code.
+    source: { ref: design, locator: "5.2" }
+    verified: false
+    official_text: TODO(VERIFY)

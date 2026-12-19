@@ -1,0 +1,237 @@
+# Puente user interface, locale pt_BR.
+#
+# Prepared, not translated (design section 11). Empty entries fall back
+# to the Spanish source text.
+msgid ""
+msgstr ""
+"Project-Id-Version: Puente 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/arthurpelozo/project_puente/issues\n"
+"POT-Creation-Date: 2026-12-19 13:57+0000\n"
+"PO-Revision-Date: 2026-12-19 12:46+0000\n"
+"Last-Translator: Puente contributors\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/puente/web/templates/base.html
+msgid "Saltar al contenido"
+msgstr ""
+
+#: src/puente/web/templates/base.html
+msgid "Prototipo"
+msgstr ""
+
+#: src/puente/web/templates/base.html
+msgid "Prototipo con datos ficticios. Código abierto."
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Reportar"
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Estado de un reporte"
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Todavía no puedes enviar reportes"
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Puente está en construcción. Cuando abra, en esta página vas a poder contar lo que pasó sin crear una cuenta."
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Todavía no puedes revisar un reporte"
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Puente está en construcción. Cuando abra, en esta página vas a poder ver tu reporte con el código que recibiste."
+msgstr ""
+
+#: src/puente/web/templates/closed.html
+msgid "Si tú o alguien más está en peligro ahora, llama a los servicios de emergencia."
+msgstr ""
+
+#: src/puente/web/templates/closed.html src/puente/web/templates/error.html
+msgid "Volver al inicio"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+#, python-format
+msgid "Error %(code)s"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "No encontramos esta página"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "Esta acción no está permitida aquí"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "Algo falló de nuestro lado"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "No pudimos completar tu solicitud"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+#, python-format
+msgid "Código de error: %(code)s"
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "Intenta de nuevo en unos minutos."
+msgstr ""
+
+#: src/puente/web/templates/error.html
+msgid "Revisa la dirección o vuelve al inicio."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Puente: reportar daños de la inteligencia artificial y la neurotecnología"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Cuéntanos lo que te pasó con una tecnología"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Puente es un canal para reportar daños causados por sistemas de inteligencia artificial y por neurotecnología, como diademas que leen la actividad del cerebro o cámaras que dicen medir la atención."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Hacer un reporte"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Revisar mi reporte con un código"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Esto es un prototipo."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Todos los casos son ficticios y todavía no recibimos reportes reales."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Lo que una tecnología puede hacer sin que lo veas"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Algunas tecnologías miden algo de tu cuerpo, sacan conclusiones sobre ti y las usan para decidir. Casi siempre ves solo el final."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Mide"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Una diadema registra la actividad eléctrica de tu cerebro."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Calcula"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Un programa convierte esa señal en números."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Concluye"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "El sistema dice que estabas distraído o estresado."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Decide"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Tu jefatura o tu colegio recibe un puntaje sobre ti."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "No necesitas saber cuál de estos pasos ocurrió ni qué derecho se vulneró. Cuéntanos lo que viste, lo que usaste y lo que cambió después, y el equipo revisor reconstruye el resto."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Cómo va a funcionar"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Cuentas lo que viste, usaste o te dijeron. No necesitas saber qué ley se rompió ni ponerle nombre al daño."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "No creas una cuenta. Tu nombre y tus datos de contacto son opcionales y se guardan cifrados, aparte de tu relato."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Recibes un código. Con él puedes ver en qué va tu reporte y retirar tu permiso para otros usos."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Un equipo de Fundación Kamanau revisa cada reporte. Nunca publicamos tu identidad."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Tu nombre y tus datos de contacto se guardan cifrados y separados de lo que cuentas."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Lo que nos cuentes no se envía a ningún servicio externo: ni a empresas de inteligencia artificial, ni a herramientas de analítica o publicidad."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Cuando reportas, no guardamos tu dirección IP ni los datos de tu navegador."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "No nombramos en público a ninguna empresa ni producto sin evidencia corroborada y sin darle antes la oportunidad de responder."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Solo publicamos cifras agregadas, y ocultamos los grupos de menos de cinco casos para que nadie pueda ser reconocido."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Usamos tu reporte para otros fines solo con tu permiso para cada uno, y puedes retirarlo cuando quieras."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "A los archivos que subas les borramos los datos ocultos, como la ubicación de una foto, y los guardamos cifrados."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Nunca presentamos el número de reportes como si fuera la cantidad real de casos en el país."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Lo que te prometemos"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Cada promesa se comprueba con pruebas automáticas en el código de Puente, que es abierto. Las que todavía no tienen pruebas lo dicen."
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "Ya comprobada"
+msgstr ""
+
+#: src/puente/web/templates/home.html
+msgid "En construcción"
+msgstr ""
+

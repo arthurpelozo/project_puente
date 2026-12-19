@@ -1,0 +1,130 @@
+[project]
+name = "puente"
+version = "0.1.0.dev0"
+description = "Reporting and evidence system for harms caused by AI and neurotechnology."
+readme = "README.md"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Arthur Pelozo" }]
+requires-python = ">=3.12,<3.13"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: FastAPI",
+    "Natural Language :: Spanish",
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "alembic>=1.20",
+    "babel>=2.19",
+    "fastapi>=0.168",
+    "jinja2>=3.1.6",
+    "psycopg[binary]>=3.3",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "pynacl>=1.6",
+    "sqlalchemy>=2.1",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+puente = "puente.cli:main"
+
+[project.urls]
+Repository = "https://github.com/arthurpelozo/project_puente"
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9",
+    "httpx2>=2.18",
+    "jsonschema>=4.25",
+    "mypy>=2.5",
+    "pip-audit>=2.10",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "pyyaml>=6.0.2",
+    "ruff>=0.17",
+    "types-jsonschema>=4.26",
+    "types-pyyaml>=6.0.12",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/puente"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+# Phase gate read by tests/conftest.py: every hard rule scheduled for this
+# phase or an earlier one must have at least one test (design section 12).
+[tool.puente]
+current_phase = 1
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "A",    # shadowing builtins
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "DTZ",  # naive datetimes
+    "E",
+    "F",
+    "I",    # import order
+    "N",    # naming
+    "PT",   # pytest style
+    "PTH",  # pathlib over os.path
+    "RUF",
+    "S",    # bandit subset
+    "SIM",
+    "T20",  # stray print()
+    "UP",
+    "W",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S106", "S108"]
+"scripts/**" = ["T20"]
+# SVG templates read better as long lines than as wrapped string fragments.
+"scripts/readme_assets.py" = ["T20", "E501"]
+"src/puente/cli.py" = ["T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+mypy_path = ["src", "scripts"]
+files = ["src/puente", "tests", "scripts"]
+
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+# scripts/ holds the schema tooling shared by the docs generator and the tests.
+pythonpath = ["scripts"]
+filterwarnings = ["error"]
+markers = [
+    "hard_rule(*ids): test enforces one or more hard rules from design section 3.1 (H1 to H8)",
+    "db: needs a PostgreSQL server; set PUENTE_TEST_ADMIN_DATABASE_URL",
+]
+
+[tool.coverage.run]
+source = ["puente"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]

@@ -1,0 +1,84 @@
+# Local development and the demo deployment.
+#
+#   cd deploy
+#   cp .env.example .env        # then change the passwords
+#   docker compose up --build   # http://localhost:8000
+#
+# The `migrate` service applies database migrations with the owner role and
+# exits. The `app` service never receives owner credentials.
+
+name: puente
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: puente
+      POSTGRES_USER: puente_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy deploy/.env.example to deploy/.env and set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"  # reachable from this machine only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U puente_admin -d puente"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: &image
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["puente", "db", "upgrade"]
+    environment:
+      PUENTE_ADMIN_DATABASE_URL: postgresql+psycopg://puente_admin:${POSTGRES_PASSWORD}@db:5432/puente
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: *image
+    environment:
+      PUENTE_ENV: ${PUENTE_ENV:-development}
+      PUENTE_DEFAULT_LOCALE: ${PUENTE_DEFAULT_LOCALE:-es_CL}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # TLS in front of the app for the public demo: `docker compose --profile demo up`.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["demo"]
+    environment:
+      PUENTE_DOMAIN: ${PUENTE_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

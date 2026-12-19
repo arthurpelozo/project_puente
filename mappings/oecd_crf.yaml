@@ -1,0 +1,227 @@
+# Puente Incident Record v0.1 -> OECD common reporting framework for AI
+# incidents (29 criteria, OECD 2025, transcribed in
+# docs/standards/oecd-crf-criteria.md).
+#
+# tests/unit/test_oecd_mapping.py checks that every criterion appears once with
+# the name exactly as transcribed, that every Puente path exists in the schema,
+# and that each value crosswalk covers every Puente code and lands only on
+# sub-criteria the OECD lists.
+#
+# Whether cases are sent to the OECD at all is open decision D9. This file only
+# says how a record would be translated; the Phase 5 exporter adds a sidecar
+# listing every criterion below that is not `mapped`.
+mapping: oecd_crf
+version: 0.1.0
+status: draft
+open_decision: D9
+statuses:
+  mapped: The Puente field carries the information the criterion asks for.
+  partial: Some of it; the note says what is missing.
+  withheld: Puente holds it but never exports it, by design.
+  unmapped: Puente does not collect it.
+  not_applicable: The criterion does not fit a human-rights intake.
+criteria:
+  - number: 1
+    name: Title
+    status: mapped
+    puente: [title_public]
+  - number: 2
+    name: Description of the incident
+    status: mapped
+    puente: [summary_public]
+    note: Reviewer-written and de-identified; the reporter's own words never leave the system.
+  - number: 3
+    name: How is the AI system(s) related to the incident
+    status: mapped
+    puente: [ai_involvement]
+    values_from: ai_involvement
+    values:
+      direct_cause: [Direct cause]
+      contributing_factor: [contributing factor]
+      failure_to_act: [failure to act]
+      overreliance_or_intentional_misuse: [overreliance and intentional misuse]
+      human_error: [human error]
+      failure_to_comply_with_legal_frameworks: [failure to comply with legal frameworks]
+      other: [other (specify for all)]
+  - number: 4
+    name: Submitter information (role, affiliation, etc.)
+    status: withheld
+    puente: []
+    note: >-
+      The reporter's identity, role and contact stay in the vault (rule H1).
+      Provisional default, to be confirmed under D9: the export names the
+      operating organization as submitter, with the relation "I work or am
+      affiliated to a public interest body or NGO".
+  - number: 5
+    name: Date of first known occurrence
+    status: partial
+    puente: [occurred_on]
+    note: Puente accepts a year or a month when that is all the reporter knows; the exporter must state the precision in criterion 29.
+  - number: 6
+    name: Country(ies) where incident occurred
+    status: mapped
+    puente: [country]
+    note: ISO 3166-1 alpha-2, converted to the OECD country list at export.
+  - number: 7
+    name: Supporting material(s) about the incident
+    status: partial
+    puente: [public_sources, "public_sources[].url", "public_sources[].title"]
+    note: Only already-public sources. Reporter uploads stay encrypted in the evidence store and are never exported.
+  - number: 8
+    name: Name and version of the AI system(s)/product(s)
+    status: mapped
+    puente: ["products[].name", "products[].version"]
+    note: Rule H4 applies; exported only for cases at T3 or above with a completed right-of-reply check.
+  - number: 9
+    name: Organisation(s) that developed and/or deployed the AI system
+    status: mapped
+    puente: ["organizations[].name", "organizations[].roles"]
+    note: Rule H4 applies. Organizations whose only role is seller have no OECD counterpart and are left out.
+  - number: 10
+    name: Severity
+    status: unmapped
+    puente: []
+    note: >-
+      Puente has no severity scale. The OECD values (hazard, serious hazard,
+      incident, serious incident, disaster) are defined in OECD[1], which has
+      not been read. TODO(VERIFY) before Phase 5: read OECD[1] and decide
+      whether reviewers assign severity or the exporter leaves it to the OECD.
+  - number: 11
+    name: Harm type
+    status: mapped
+    puente: [harm_types]
+    values_from: harm_types
+    note: Provisional crosswalk, revisited with the D2 harm list.
+    values:
+      representational: [human or fundamental rights]
+      representational.stereotyping: [human or fundamental rights]
+      representational.demeaning: [human or fundamental rights, psychological]
+      representational.erasing: [human or fundamental rights]
+      representational.alienating: [psychological]
+      representational.denying_self_identification: [human or fundamental rights]
+      representational.reifying_essentialist_categories: [human or fundamental rights]
+      allocative: [economic/property]
+      allocative.opportunity_loss: [economic/property, human or fundamental rights]
+      allocative.economic_loss: [economic/property]
+      quality_of_service: [other (specify)]
+      quality_of_service.alienation: [psychological]
+      quality_of_service.increased_labor: [other (specify)]
+      quality_of_service.service_or_benefit_loss: [economic/property]
+      interpersonal: [psychological]
+      interpersonal.loss_of_agency: [psychological, human or fundamental rights]
+      interpersonal.technology_facilitated_violence: [physical, psychological]
+      interpersonal.diminished_health_and_wellbeing: [physical, psychological]
+      interpersonal.privacy_violation: [human or fundamental rights]
+      societal: [public interest/critical infrastructure]
+      societal.information: [public interest/critical infrastructure]
+      societal.cultural: [other (specify)]
+      societal.political_and_civic: [public interest/critical infrastructure]
+      societal.macro_socioeconomic: [economic/property]
+      societal.environmental: [environmental]
+      tangible: [other (specify)]
+      tangible.physical_health_or_safety: [physical]
+      tangible.property_damage: [economic/property, environmental]
+      other: [other (specify)]
+  - number: 12
+    name: If applicable, quantification of harm
+    status: unmapped
+    puente: []
+    note: Deliberate. Puente counts reports, not victims or losses, and never presents counts as prevalence (rule H8, principle P6).
+  - number: 13
+    name: Incident linked to use of AI system(s) in unintended/wrongful way (and how)
+    status: partial
+    puente: [ai_involvement]
+    note: Checked when ai_involvement contains overreliance_or_intentional_misuse; the "how" text comes from summary_public.
+  - number: 14
+    name: Affected stakeholder(s)
+    status: partial
+    puente: [affected_groups]
+    values_from: affected_groups
+    note: Puente flags groups at higher risk, not stakeholder types; most land on "other (specify)" with the group's English label.
+    values:
+      minor: [children]
+      disability: [other (specify)]
+      indigenous: [other (specify)]
+      migrant: [other (specify)]
+      worker: [workers]
+      patient: [other (specify)]
+      student: [other (specify)]
+      other: [other (specify)]
+  - number: 15
+    name: Adverse impacts on human rights or fundamental rights
+    status: mapped
+    puente: [rights]
+    note: Checked when rights is not empty; the "specify" text lists the English labels of the codes, which are suggestions, not legal findings.
+  - number: 16
+    name: Associated AI Principles
+    status: unmapped
+    puente: []
+  - number: 17
+    name: Industry(ies)
+    status: unmapped
+    puente: []
+    note: setting describes the social setting (school, workplace), not an ISIC industry.
+  - number: 18
+    name: Business function(s) where the AI incident occurred
+    status: unmapped
+    puente: []
+  - number: 19
+    name: Incident linked to the functioning of critical functions/infrastructure
+    status: unmapped
+    puente: []
+  - number: 20
+    name: Breadth of deployment
+    status: unmapped
+    puente: []
+  - number: 21
+    name: Incident linked to the training data of AI system(s) (and how)
+    status: unmapped
+    puente: []
+    note: The neuro extension's model_training use records that a person's data fed a model, which is a different question.
+  - number: 22
+    name: Incident linked to the AI model (and how)
+    status: unmapped
+    puente: []
+    note: inference_validity_concern is internal reviewer text and would need a de-identified rewrite before any export.
+  - number: 23
+    name: Usage rights
+    status: unmapped
+    puente: []
+  - number: 24
+    name: Incident linked to interaction of multiple AI systems
+    status: unmapped
+    puente: []
+  - number: 25
+    name: Task(s) of AI system(s)
+    status: partial
+    puente: [technology_type]
+    values_from: technology_type
+    note: technology_type describes the kind of system; neurotechnology devices have no OECD task and land on "other (specify)".
+    values:
+      consumer_neurotech: [other (specify)]
+      clinical_neurotech: [other (specify)]
+      cognitive_biometrics: [Recognition/object detection]
+      ai_decision_system: [forecasting/prediction]
+      generative_ai: [content generation]
+      recommender_or_profiling: [organisation/recommenders]
+      surveillance_biometric_id: [Recognition/object detection]
+      other: [other (specify)]
+  - number: 26
+    name: Maximum autonomy level of AI system(s)
+    status: unmapped
+    puente: []
+  - number: 27
+    name: If applicable, action(s) taken
+    status: unmapped
+    puente: []
+    note: Tiers T4 and T5 record action by an authority, not prevention or mitigation by the organization.
+  - number: 28
+    name: If applicable, steps to reproduce the incident
+    status: not_applicable
+    puente: []
+    note: Reporters are not asked to reproduce harms, and steps to reproduce one could help someone repeat it.
+  - number: 29
+    name: Additional information
+    status: partial
+    puente: [x-puente-neuro, "x-puente-neuro.data_flows"]
+    note: The exporter writes the neural data chain (L1 to L4 and disclosure) and the date precision here.

@@ -1,0 +1,44 @@
+# Optional flags a reviewer may set. Never required from the reporter, and
+# never shown below the small-cell threshold (rule H5). The codes are the enum
+# of `affected_groups` in the core schema.
+taxonomy: affected_groups
+version: 0.1.0
+status: draft
+open_decision: D2
+description: >-
+  Groups that tend to face more harm and less recourse. The wording of each
+  label is a co-design item (design principle P4): it will be reviewed with the people it
+  describes before the pilot.
+sources:
+  - ref: design
+    citation: docs/design.md, section 5.2 (Affected group flags)
+    verified: true
+    retrieved: "2026-12-19"
+terms:
+  - code: minor
+    label: { es: Persona menor de edad, en: Minor }
+    description:
+      es: Activa el flujo de resguardo de la decisión D4 cuando exista.
+      en: Triggers the safeguarding flow of decision D4 once it exists.
+    source: { ref: design, locator: "5.2" }
+  - code: disability
+    label: { es: Persona con discapacidad, en: Person with a disability }
+    source: { ref: design, locator: "5.2" }
+  - code: indigenous
+    label: { es: Persona indígena, en: Indigenous person }
+    source: { ref: design, locator: "5.2" }
+  - code: migrant
+    label: { es: Persona migrante, en: Migrant }
+    source: { ref: design, locator: "5.2" }
+  - code: worker
+    label: { es: Persona trabajadora, en: Worker }
+    source: { ref: design, locator: "5.2" }
+  - code: patient
+    label: { es: Paciente, en: Patient }
+    source: { ref: design, locator: "5.2" }
+  - code: student
+    label: { es: Estudiante, en: Student }
+    source: { ref: design, locator: "5.2" }
+  - code: other
+    label: { es: Otro grupo, en: Other group }
+    source: { ref: design, locator: "5.2" }

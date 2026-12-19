@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arthurpelozo/project_puente/raw/HEAD/schema/puente-neuro-extension.v0.1.schema.json",
+  "title": "Puente neural and cognitive data extension v0.1 (x-puente-neuro)",
+  "description": "Describes each flow of neural or cognitive data in a case as a chain: signal (L1), derived features (L2), inferred state (L3), decision or use (L4), with what the person was told at each step. Reporters describe what they saw; reviewers fill this in (design principle P1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["extension_version", "data_flows"],
+  "properties": {
+    "extension_version": {
+      "description": "Version of this extension the block follows.",
+      "const": "0.1.0",
+      "x-puente-visibility": "public"
+    },
+    "data_flows": {
+      "description": "One entry per distinct flow, for example the EEG stream of a headband and the eye-tracking stream of the same app.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/data_flow" },
+      "x-puente-visibility": "public"
+    }
+  },
+  "$defs": {
+    "disclosure": {
+      "description": "Whether the person was told, before or during use, that this layer exists.",
+      "enum": ["yes", "no", "unknown"]
+    },
+    "data_flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signal_modality"],
+      "properties": {
+        "product_ref": {
+          "description": "Ref of the product in the core record that produces this flow.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "x-puente-visibility": "restricted"
+        },
+        "signal_modality": {
+          "description": "L1. Signal recorded from the person.",
+          "enum": ["eeg", "fnirs", "emg", "eye_tracking", "heart_rate", "electrodermal_activity", "voice", "facial_video", "keystroke_dynamics", "other", "unknown"],
+          "x-puente-taxonomy": "neuro_layers/L1",
+          "x-puente-visibility": "public"
+        },
+        "derived_features": {
+          "description": "L2. Features computed from the signal. Codes from taxonomy/neuro_layers.yaml, layer L2; checked against that file, not a closed enum.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "x-puente-taxonomy": "neuro_layers/L2",
+          "x-puente-visibility": "public"
+        },
+        "inferred_states": {
+          "description": "L3. Mental or bodily states the system claims to infer.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["attention", "fatigue", "stress", "emotion", "engagement", "cognitive_load", "intent", "preference", "health_condition", "other", "unknown"]
+          },
+          "x-puente-taxonomy": "neuro_layers/L3",
+          "x-puente-visibility": "public"
+        },
+        "downstream_uses": {
+          "description": "L4. What the inference is used for, or who receives it.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["score_to_employer", "score_to_school", "ad_targeting", "insurance_pricing", "content_ranking", "sale_to_third_parties", "model_training", "other", "unknown"]
+          },
+          "x-puente-taxonomy": "neuro_layers/L4",
+          "x-puente-visibility": "public"
+        },
+        "disclosed_to_person": {
+          "description": "Per layer: was the person told? Inferences that stay invisible to the person are the core concern of the extension.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "signal": { "$ref": "#/$defs/disclosure", "x-puente-visibility": "public" },
+            "derived_features": { "$ref": "#/$defs/disclosure", "x-puente-visibility": "public" },
+            "inferred_states": { "$ref": "#/$defs/disclosure", "x-puente-visibility": "public" },
+            "downstream_uses": { "$ref": "#/$defs/disclosure", "x-puente-visibility": "public" }
+          },
+          "x-puente-visibility": "public"
+        },
+        "consent_basis_claimed_by_vendor": {
+          "description": "What the vendor says allows the processing, as stated in its own documents. Recorded as a claim, not assessed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stated"],
+          "properties": {
+            "stated": {
+              "description": "Does the vendor state any basis at all?",
+              "enum": ["yes", "no", "unknown"],
+              "x-puente-visibility": "public"
+            },
+            "description": {
+              "description": "The vendor's stated basis, paraphrased by a reviewer.",
+              "type": "string",
+              "maxLength": 2000,
+              "x-puente-visibility": "internal"
+            }
+          },
+          "x-puente-visibility": "public"
+        },
+        "retention_known": {
+          "description": "Whether how long the data is kept can be established from vendor documents or other evidence.",
+          "type": "boolean",
+          "x-puente-visibility": "public"
+        },
+        "retention_notes": {
+          "description": "What is known about retention and deletion.",
+          "type": "string",
+          "maxLength": 2000,
+          "x-puente-visibility": "internal"
+        },
+        "third_party_recipients": {
+          "description": "Who else receives the data or the inferences.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["description"],
+            "properties": {
+              "organization_ref": {
+                "description": "Ref of an entry in the core record's organizations, when the recipient is named there.",
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                "x-puente-visibility": "restricted"
+              },
+              "description": {
+                "description": "Kind of recipient, for example 'advertising network' or 'employer'.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "x-puente-visibility": "restricted"
+              }
+            }
+          },
+          "x-puente-visibility": "restricted"
+        },
+        "inference_validity_concern": {
+          "description": "Written by an expert reviewer when a claim such as 'measures focus' rests on weak science.",
+          "type": "string",
+          "maxLength": 4000,
+          "x-puente-visibility": "internal"
+        }
+      }
+    }
+  }
+}

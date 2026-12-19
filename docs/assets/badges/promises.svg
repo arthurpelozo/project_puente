@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="20" role="img" aria-label="promises tested: 2 of 8">
+<title>promises tested: 2 of 8</title>
+<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="r"><rect width="148" height="20" rx="3" fill="#fff"/></clipPath>
+<g clip-path="url(#r)"><rect width="104" height="20" fill="#3d444d"/><rect x="104" width="44" height="20" fill="#0b5563"/><rect width="148" height="20" fill="url(#s)"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,'DejaVu Sans',sans-serif" text-rendering="geometricPrecision" font-size="11">
+<text x="52" y="14" textLength="92">promises tested</text>
+<text x="126" y="14" textLength="32">2 of 8</text>
+</g>
+</svg>

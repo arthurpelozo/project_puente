@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+<title id="t">Puente</title>
+<desc id="d">Puente: report harms from AI and neurotechnology, and turn them into evidence that holds up. A bridge carries what a person saw to evidence.</desc>
+<style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif; }
+.arc { stroke-dasharray: 568; stroke-dashoffset: 568; animation: draw 1.6s ease-out 0.2s forwards; }
+.hanger { opacity: 0; animation: show 0.5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .arc { stroke-dashoffset: 0; animation: none; }
+  .hanger { opacity: 1; animation: none; }
+  .dot { display: none; }
+}
+</style>
+<rect x="1" y="1" width="1278" height="398" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+<g transform="translate(72 96)">
+  <rect width="64" height="64" rx="14" fill="#0b5563"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <path d="M8 40 Q32 12 56 40"/><path d="M6 44 H58"/>
+    <path d="M20 44 V31 M32 44 V26 M44 44 V31" stroke-width="3"/>
+  </g>
+</g>
+<text x="156" y="152" font-size="76" font-weight="800" fill="#1c1b19">Puente</text>
+<text x="74" y="74" font-size="15" font-weight="700" letter-spacing="2.4" fill="#9a5b00">PROTOTYPE · FICTIONAL DATA ONLY</text>
+<text x="74" y="226" font-size="27" font-weight="600" fill="#1c1b19">Report harms from AI and neurotechnology.</text>
+<text x="74" y="264" font-size="27" font-weight="400" fill="#1c1b19">Turn them into evidence that holds up.</text>
+<text x="74" y="318" font-size="20" font-style="italic" fill="#57534b">Reportar daños. Convertirlos en evidencia.</text>
+<g fill="none" stroke="#0b5563" stroke-linecap="round">
+  <path class="arc" d="M724 292 Q970 40 1216 292" stroke-width="6"/>
+  <g stroke-width="3">
+    <line class="hanger" style="animation-delay:1.00s" x1="802.7" y1="228.3" x2="802.7" y2="292"/>
+    <line class="hanger" style="animation-delay:1.12s" x1="886.4" y1="184.6" x2="886.4" y2="292"/>
+    <line class="hanger" style="animation-delay:1.24s" x1="970.0" y1="170.0" x2="970.0" y2="292"/>
+    <line class="hanger" style="animation-delay:1.36s" x1="1053.6" y1="184.6" x2="1053.6" y2="292"/>
+    <line class="hanger" style="animation-delay:1.48s" x1="1137.3" y1="228.3" x2="1137.3" y2="292"/>
+  </g>
+  <line x1="704" y1="292" x2="1236" y2="292" stroke-width="7"/>
+</g>
+<circle r="7" fill="#9a5b00" opacity="0" class="dot"><animateMotion path="M724 292 Q970 40 1216 292" dur="5.4s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.4s" begin="1.8s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#9a5b00" opacity="0" class="dot"><animateMotion path="M724 292 Q970 40 1216 292" dur="5.4s" begin="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.4s" begin="3.6s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#9a5b00" opacity="0" class="dot"><animateMotion path="M724 292 Q970 40 1216 292" dur="5.4s" begin="5.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.4s" begin="5.4s" repeatCount="indefinite"/></circle>
+<text x="724" y="334" font-size="17" font-weight="600" fill="#1c1b19">what a person saw</text>
+<text x="724" y="358" font-size="15" fill="#57534b">lo que viste</text>
+<text x="1216" y="334" font-size="17" font-weight="600" fill="#1c1b19" text-anchor="end">evidence</text>
+<text x="1216" y="358" font-size="15" fill="#57534b" text-anchor="end">court · regulator · OECD</text>
+</svg>

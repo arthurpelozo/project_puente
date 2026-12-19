@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Puente: reportar daños de la inteligencia artificial y la neurotecnología") }}{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="titulo">
+  <h1 id="titulo">{{ _("Cuéntanos lo que te pasó con una tecnología") }}</h1>
+  <p class="lead">{{ _("Puente es un canal para reportar daños causados por sistemas de inteligencia artificial y por neurotecnología, como diademas que leen la actividad del cerebro o cámaras que dicen medir la atención.") }}</p>
+  <p class="actions">
+    <a class="button" href="/reportar/">{{ _("Hacer un reporte") }}</a>
+    <a class="button button-quiet" href="/estado/">{{ _("Revisar mi reporte con un código") }}</a>
+  </p>
+  <div class="notice" role="note">
+    <p><strong>{{ _("Esto es un prototipo.") }}</strong> {{ _("Todos los casos son ficticios y todavía no recibimos reportes reales.") }}</p>
+  </div>
+</section>
+
+<section aria-labelledby="cadena">
+  <h2 id="cadena">{{ _("Lo que una tecnología puede hacer sin que lo veas") }}</h2>
+  <p>{{ _("Algunas tecnologías miden algo de tu cuerpo, sacan conclusiones sobre ti y las usan para decidir. Casi siempre ves solo el final.") }}</p>
+  <ol class="chain">
+    <li>
+      <span class="chain-verb">{{ _("Mide") }}</span>
+      <span class="chain-example">{{ _("Una diadema registra la actividad eléctrica de tu cerebro.") }}</span>
+    </li>
+    <li>
+      <span class="chain-verb">{{ _("Calcula") }}</span>
+      <span class="chain-example">{{ _("Un programa convierte esa señal en números.") }}</span>
+    </li>
+    <li>
+      <span class="chain-verb">{{ _("Concluye") }}</span>
+      <span class="chain-example">{{ _("El sistema dice que estabas distraído o estresado.") }}</span>
+    </li>
+    <li class="chain-seen">
+      <span class="chain-verb">{{ _("Decide") }}</span>
+      <span class="chain-example">{{ _("Tu jefatura o tu colegio recibe un puntaje sobre ti.") }}</span>
+    </li>
+  </ol>
+  <p>{{ _("No necesitas saber cuál de estos pasos ocurrió ni qué derecho se vulneró. Cuéntanos lo que viste, lo que usaste y lo que cambió después, y el equipo revisor reconstruye el resto.") }}</p>
+</section>
+
+<section aria-labelledby="como">
+  <h2 id="como">{{ _("Cómo va a funcionar") }}</h2>
+  <ol class="steps">
+    <li>{{ _("Cuentas lo que viste, usaste o te dijeron. No necesitas saber qué ley se rompió ni ponerle nombre al daño.") }}</li>
+    <li>{{ _("No creas una cuenta. Tu nombre y tus datos de contacto son opcionales y se guardan cifrados, aparte de tu relato.") }}</li>
+    <li>{{ _("Recibes un código. Con él puedes ver en qué va tu reporte y retirar tu permiso para otros usos.") }}</li>
+    <li>{{ _("Un equipo de Fundación Kamanau revisa cada reporte. Nunca publicamos tu identidad.") }}</li>
+  </ol>
+</section>
+
+{% set promises = [
+  ("h1", _("Tu nombre y tus datos de contacto se guardan cifrados y separados de lo que cuentas.")),
+  ("h2", _("Lo que nos cuentes no se envía a ningún servicio externo: ni a empresas de inteligencia artificial, ni a herramientas de analítica o publicidad.")),
+  ("h3", _("Cuando reportas, no guardamos tu dirección IP ni los datos de tu navegador.")),
+  ("h4", _("No nombramos en público a ninguna empresa ni producto sin evidencia corroborada y sin darle antes la oportunidad de responder.")),
+  ("h5", _("Solo publicamos cifras agregadas, y ocultamos los grupos de menos de cinco casos para que nadie pueda ser reconocido.")),
+  ("h6", _("Usamos tu reporte para otros fines solo con tu permiso para cada uno, y puedes retirarlo cuando quieras.")),
+  ("h7", _("A los archivos que subas les borramos los datos ocultos, como la ubicación de una foto, y los guardamos cifrados.")),
+  ("h8", _("Nunca presentamos el número de reportes como si fuera la cantidad real de casos en el país.")),
+] %}
+<section aria-labelledby="promesas">
+  <h2 id="promesas">{{ _("Lo que te prometemos") }}</h2>
+  <p>{{ _("Cada promesa se comprueba con pruebas automáticas en el código de Puente, que es abierto. Las que todavía no tienen pruebas lo dicen.") }}</p>
+  <ul class="promises">
+    {% for code, text in promises %}
+    {% set tested = code | upper in tested_rules %}
+    <li id="promesa-{{ code }}" class="{{ 'is-tested' if tested else 'is-pending' }}">
+      <span class="promise-text">{{ text }}</span>
+      <span class="promise-state">{% if tested %}{{ _("Ya comprobada") }}{% else %}{{ _("En construcción") }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

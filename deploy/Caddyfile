@@ -1,0 +1,17 @@
+# Reverse proxy with automatic TLS for the public demo.
+#
+# There is no `log` directive, on purpose. Caddy writes access logs only when
+# one is configured, and an access log here would record the IP address and
+# User-Agent of every reporter before the app could scrub them (rule H3).
+
+{$PUENTE_DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+		-Via
+	}
+
+	reverse_proxy app:8000
+}

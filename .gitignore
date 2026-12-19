@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Tooling caches
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.hypothesis/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Compiled gettext catalogs. The app reads the .po files directly.
+*.mo
+
+# Local configuration and secrets. Keys never live in the repository:
+# `puente keys generate` refuses to write inside a git working tree.
+.env
+*.key
+*.pem
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

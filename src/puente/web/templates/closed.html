@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if section == "intake" %}{{ _("Reportar") }}{% else %}{{ _("Estado de un reporte") }}{% endif %} · Puente{% endblock %}
+{% block content %}
+{% if section == "intake" %}
+<h1>{{ _("Todavía no puedes enviar reportes") }}</h1>
+<p>{{ _("Puente está en construcción. Cuando abra, en esta página vas a poder contar lo que pasó sin crear una cuenta.") }}</p>
+{% else %}
+<h1>{{ _("Todavía no puedes revisar un reporte") }}</h1>
+<p>{{ _("Puente está en construcción. Cuando abra, en esta página vas a poder ver tu reporte con el código que recibiste.") }}</p>
+{% endif %}
+
+<div class="notice" role="note">
+  {# TODO(VERIFY): add Chilean emergency numbers (design section 7, step 1) only after checking an official source. #}
+  <p>{{ _("Si tú o alguien más está en peligro ahora, llama a los servicios de emergencia.") }}</p>
+</div>
+
+<p><a href="/">{{ _("Volver al inicio") }}</a></p>
+{% endblock %}

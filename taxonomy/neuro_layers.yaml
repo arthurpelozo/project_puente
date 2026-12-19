@@ -1,0 +1,145 @@
+# The four layers of a neural or cognitive data flow (design section 6.2). Each
+# layer's codes feed one field of the `x-puente-neuro` extension. L1, L3 and L4
+# are enums in the extension schema; L2 is checked against this file by the
+# record validator because derived features are too varied for a closed enum.
+taxonomy: neuro_layers
+version: 0.1.0
+status: draft
+open_decision: D2
+description: >-
+  Signal, derived features, inferred state and downstream use. Most of the risk
+  sits at L3 and L4 and in non-neural cognitive biometrics [N4], which is why
+  the chain starts at signals such as eye tracking and voice and not only at
+  EEG. Every layer has `unknown`, because reporters rarely see past L1.
+sources:
+  - ref: design
+    citation: docs/design.md, section 6.2 (layer table)
+    verified: true
+    retrieved: "2026-12-19"
+  - ref: N4
+    citation: >-
+      Magee, P., Ienca, M., & Farahany, N. (2024). Beyond neural data: Cognitive
+      biometrics and mental privacy. Neuron, 112.
+    url: https://doi.org/10.1016/j.neuron.2024.09.004
+    verified: false
+    note: Cited by the design for the layer rationale; not re-read for this file.
+layers:
+  - id: L1
+    field: signal_modality
+    label: { es: Señal registrada, en: Signal }
+    terms:
+      - code: eeg
+        label: { es: Electroencefalografía (EEG), en: Electroencephalography (EEG) }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: fnirs
+        label: { es: Espectroscopía funcional de infrarrojo cercano (fNIRS), en: Functional near-infrared spectroscopy (fNIRS) }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: emg
+        label: { es: Electromiografía (EMG), en: Electromyography (EMG) }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: eye_tracking
+        label: { es: Seguimiento ocular, en: Eye tracking }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: heart_rate
+        label: { es: Frecuencia cardíaca o su variabilidad, en: Heart rate or heart rate variability }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: electrodermal_activity
+        label: { es: Actividad electrodérmica, en: Electrodermal activity }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: voice
+        label: { es: Voz, en: Voice }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: facial_video
+        label: { es: Video del rostro, en: Facial video }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: keystroke_dynamics
+        label: { es: Dinámica de tecleo, en: Keystroke dynamics }
+        source: { ref: design, locator: "6.2 L1" }
+      - code: other
+        label: { es: Otra señal, en: Other signal }
+      - code: unknown
+        label: { es: Se desconoce, en: Unknown }
+  - id: L2
+    field: derived_features
+    label: { es: Rasgos derivados, en: Derived features }
+    terms:
+      - code: band_power
+        label: { es: Potencia por bandas de frecuencia, en: Band power }
+        source: { ref: design, locator: "6.2 L2" }
+      - code: blink_rate
+        label: { es: Frecuencia de parpadeo, en: Blink rate }
+        source: { ref: design, locator: "6.2 L2" }
+      - code: gaze_fixations
+        label: { es: Fijaciones de la mirada, en: Gaze fixations }
+        source: { ref: design, locator: "6.2 L2" }
+      - code: facial_action_units
+        label: { es: Unidades de acción facial, en: Facial action units }
+        source: { ref: design, locator: "6.2 L2" }
+      - code: other
+        label: { es: Otro rasgo, en: Other feature }
+      - code: unknown
+        label: { es: Se desconoce, en: Unknown }
+  - id: L3
+    field: inferred_states
+    label: { es: Estado inferido, en: Inferred state }
+    terms:
+      - code: attention
+        label: { es: Atención, en: Attention }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: fatigue
+        label: { es: Fatiga, en: Fatigue }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: stress
+        label: { es: Estrés, en: Stress }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: emotion
+        label: { es: Emoción, en: Emotion }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: engagement
+        label: { es: Compromiso o involucramiento, en: Engagement }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: cognitive_load
+        label: { es: Carga cognitiva, en: Cognitive load }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: intent
+        label: { es: Intención, en: Intent }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: preference
+        label: { es: Preferencia, en: Preference }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: health_condition
+        label: { es: Condición neurológica o psiquiátrica, en: Neurological or psychiatric condition }
+        source: { ref: design, locator: "6.2 L3" }
+      - code: other
+        label: { es: Otro estado, en: Other state }
+      - code: unknown
+        label: { es: Se desconoce, en: Unknown }
+  - id: L4
+    field: downstream_uses
+    label: { es: Decisión o uso posterior, en: Decision or downstream use }
+    terms:
+      - code: score_to_employer
+        label: { es: Puntaje entregado al empleador, en: Score shown to an employer }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: score_to_school
+        label: { es: Puntaje entregado al establecimiento o docente, en: Score shown to a school or teacher }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: ad_targeting
+        label: { es: Segmentación publicitaria, en: Ad targeting }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: insurance_pricing
+        label: { es: Precio de seguros, en: Insurance pricing }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: content_ranking
+        label: { es: Orden de contenidos, en: Content ranking }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: sale_to_third_parties
+        label: { es: Venta a terceros, en: Sale to third parties }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: model_training
+        label: { es: Entrenamiento de modelos, en: Model training }
+        source: { ref: design, locator: "6.2 L4" }
+      - code: other
+        label: { es: Otro uso, en: Other use }
+      - code: unknown
+        label: { es: Se desconoce, en: Unknown }

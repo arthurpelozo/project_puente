@@ -1,0 +1,78 @@
+# Technology involved in a case. Assigned by a reviewer, never asked of the
+# reporter. The codes are also the enum of `technology_type` in the core schema;
+# tests/unit/test_schema.py fails if the two drift apart.
+taxonomy: technology_types
+version: 0.1.0
+status: draft
+open_decision: D1
+description: >-
+  Kind of system involved in the case. D1 (pilot scope) may narrow which of
+  these the pilot accepts; the list itself stays complete so that out-of-scope
+  reports can still be classified.
+sources:
+  - ref: design
+    citation: docs/design.md, section 5.2 (Technology type)
+    verified: true
+    retrieved: "2026-12-19"
+terms:
+  - code: consumer_neurotech
+    label:
+      es: Neurotecnología de consumo
+      en: Consumer neurotechnology
+    description:
+      es: Dispositivo o aplicación vendida al público que registra o estimula el sistema nervioso, como un cintillo EEG.
+      en: A device or app sold to the public that records or stimulates the nervous system, such as an EEG headband.
+    source: { ref: design, locator: "5.2" }
+  - code: clinical_neurotech
+    label:
+      es: Neurotecnología clínica
+      en: Clinical neurotechnology
+    description:
+      es: Dispositivo neurotecnológico usado en atención de salud, bajo indicación o supervisión profesional.
+      en: A neurotechnology device used in health care, prescribed or supervised by a professional.
+    source: { ref: design, locator: "5.2" }
+  - code: cognitive_biometrics
+    label:
+      es: Biometría cognitiva
+      en: Cognitive biometrics
+    description:
+      es: Inferencias sobre estados mentales a partir de señales no neurales, como seguimiento ocular, rostro, voz o señales fisiológicas.
+      en: Inferences about mental states from non-neural signals such as eye tracking, face, voice or physiological signals.
+    source: { ref: design, locator: "5.2" }
+  - code: ai_decision_system
+    label:
+      es: Sistema de decisión automatizada
+      en: AI decision system
+    description:
+      es: Sistema que decide o recomienda sobre una persona, por ejemplo en una postulación o un beneficio.
+      en: A system that decides or recommends about a person, for example in an application or a benefit claim.
+    source: { ref: design, locator: "5.2" }
+  - code: generative_ai
+    label:
+      es: IA generativa
+      en: Generative AI
+    description:
+      es: Sistema que produce texto, imágenes, audio o video.
+      en: A system that produces text, images, audio or video.
+    source: { ref: design, locator: "5.2" }
+  - code: recommender_or_profiling
+    label:
+      es: Sistema de recomendación o perfilamiento
+      en: Recommender or profiling system
+    description:
+      es: Sistema que ordena contenido o clasifica personas según perfiles construidos con sus datos.
+      en: A system that ranks content or sorts people by profiles built from their data.
+    source: { ref: design, locator: "5.2" }
+  - code: surveillance_biometric_id
+    label:
+      es: Vigilancia o identificación biométrica
+      en: Surveillance or biometric identification
+    description:
+      es: Reconocimiento facial u otra identificación de personas por rasgos corporales.
+      en: Facial recognition or other identification of people by bodily traits.
+    source: { ref: design, locator: "5.2" }
+  - code: other
+    label:
+      es: Otra tecnología
+      en: Other technology
+    source: { ref: design, locator: "5.2" }

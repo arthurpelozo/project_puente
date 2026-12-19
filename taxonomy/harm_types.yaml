@@ -1,0 +1,176 @@
+# DRAFT until decision D2. Harm types a reviewer can assign to a case.
+#
+# Structure: the five categories and their sub-types from Shelby et al. [I4],
+# plus a `tangible` category for the two CSET tangible categories [I5] that
+# Shelby et al. do not cover (bodily harm and damage to property). A reviewer
+# who cannot pick a sub-type may assign the category code alone.
+#
+# `cset` gives the closest CSET category as a provisional crosswalk, for
+# reviewers who know that framework. The OECD harm-type crosswalk lives in
+# mappings/oecd_crf.yaml, next to the rest of the OECD mapping.
+taxonomy: harm_types
+version: 0.1.0
+status: draft
+open_decision: D2
+description: >-
+  Working list for the co-design sessions, not a final classification. The
+  final list will be agreed with Kamanau, affected people and partner
+  organizations (design principle P4, decision D2).
+sources:
+  - ref: I4
+    citation: >-
+      Shelby, R., Rismani, S., Henne, K., et al. (2023). Sociotechnical Harms of
+      Algorithmic Systems: Scoping a Taxonomy for Harm Reduction. AIES '23.
+      Read in the arXiv version 2210.05791v3 (19 Jul 2023); locators refer to
+      its section and table numbers.
+    url: https://arxiv.org/abs/2210.05791
+    verified: true
+    retrieved: "2026-12-19"
+  - ref: I5
+    citation: >-
+      Hoffmann, M., & Frase, H. (2023). Adding Structure to AI Harm: An
+      Introduction to CSET's AI Harm Framework. Center for Security and
+      Emerging Technology. Locators are the printed page numbers.
+    url: https://cset.georgetown.edu/wp-content/uploads/20230022-Adding-structure-to-AI-Harm-FINAL.pdf
+    verified: true
+    retrieved: "2026-12-19"
+terms:
+  # Representational harms: Shelby et al. section 4.1, Table 1
+  - code: representational
+    label: { es: Daño representacional, en: Representational harm }
+    description:
+      es: El sistema refuerza jerarquías injustas entre grupos sociales en lo que muestra o produce.
+      en: The system reinforces unjust hierarchies between social groups in what it shows or produces.
+    source: { ref: I4, locator: "4.1" }
+    cset: bias and differential treatment
+  - code: representational.stereotyping
+    label: { es: Estereotipar grupos sociales, en: Stereotyping social groups }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+  - code: representational.demeaning
+    label: { es: Degradar grupos sociales, en: Demeaning social groups }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+  - code: representational.erasing
+    label: { es: Invisibilizar grupos sociales, en: Erasing social groups }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+  - code: representational.alienating
+    label: { es: Alienar grupos sociales, en: Alienating social groups }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+  - code: representational.denying_self_identification
+    label: { es: Negar la posibilidad de autoidentificarse, en: Denying people the opportunity to self-identify }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+  - code: representational.reifying_essentialist_categories
+    label: { es: Reificar categorías sociales esencialistas, en: Reifying essentialist social categories }
+    source: { ref: I4, locator: "Table 1" }
+    cset: bias and differential treatment
+
+  # Allocative harms: section 4.2, Table 2
+  - code: allocative
+    label: { es: Daño en la asignación de recursos u oportunidades, en: Allocative harm }
+    description:
+      es: Distribución desigual de oportunidades o recursos.
+      en: Inequitable distribution of opportunities or resources.
+    source: { ref: I4, locator: "4.2" }
+    cset: bias and differential treatment
+  - code: allocative.opportunity_loss
+    label: { es: Pérdida de oportunidades, en: Opportunity loss }
+    source: { ref: I4, locator: "Table 2" }
+    cset: bias and differential treatment
+  - code: allocative.economic_loss
+    label: { es: Pérdida económica, en: Economic loss }
+    source: { ref: I4, locator: "Table 2" }
+    cset: financial loss
+
+  # Quality-of-service harms: section 4.3, Table 3
+  - code: quality_of_service
+    label: { es: Daño en la calidad del servicio, en: Quality-of-service harm }
+    description:
+      es: El sistema funciona peor para algunas personas o grupos.
+      en: The system performs worse for some people or groups.
+    source: { ref: I4, locator: "4.3" }
+    cset: bias and differential treatment
+  - code: quality_of_service.alienation
+    label: { es: Alienación, en: Alienation }
+    source: { ref: I4, locator: "Table 3" }
+    cset: bias and differential treatment
+  - code: quality_of_service.increased_labor
+    label: { es: Trabajo adicional, en: Increased labor }
+    source: { ref: I4, locator: "Table 3" }
+    cset: bias and differential treatment
+  - code: quality_of_service.service_or_benefit_loss
+    label: { es: Pérdida de un servicio o beneficio, en: Service or benefit loss }
+    source: { ref: I4, locator: "Table 3" }
+    cset: bias and differential treatment
+
+  # Interpersonal harms: section 4.4, Table 4
+  - code: interpersonal
+    label: { es: Daño interpersonal, en: Interpersonal harm }
+    description:
+      es: El sistema altera relaciones entre personas o entre personas e instituciones.
+      en: The system alters relations between people, or between people and institutions.
+    source: { ref: I4, locator: "4.4" }
+  - code: interpersonal.loss_of_agency
+    label: { es: Pérdida de agencia o control, en: Loss of agency or control }
+    source: { ref: I4, locator: "Table 4" }
+  - code: interpersonal.technology_facilitated_violence
+    label: { es: Violencia facilitada por tecnología, en: Technology-facilitated violence }
+    source: { ref: I4, locator: "Table 4" }
+  - code: interpersonal.diminished_health_and_wellbeing
+    label: { es: Deterioro de la salud y el bienestar, en: Diminished health and well-being }
+    source: { ref: I4, locator: "Table 4" }
+  - code: interpersonal.privacy_violation
+    label: { es: Vulneración de la privacidad, en: Privacy violation }
+    description:
+      es: Incluye la inferencia de estados mentales que la persona no reveló.
+      en: Includes inferring mental states the person did not disclose.
+    source: { ref: I4, locator: "Table 4" }
+    cset: infringement of privacy
+
+  # Social system / societal harms: section 4.5, Table 5
+  - code: societal
+    label: { es: Daño social o sistémico, en: Social system or societal harm }
+    description:
+      es: Efectos adversos sobre sistemas sociales, políticos, económicos o ambientales.
+      en: Adverse effects on social, political, economic or environmental systems.
+    source: { ref: I4, locator: "4.5" }
+  - code: societal.information
+    label: { es: Daño informativo, en: Information harm }
+    source: { ref: I4, locator: "Table 5" }
+    cset: detrimental content
+  - code: societal.cultural
+    label: { es: Daño cultural, en: Cultural harm }
+    source: { ref: I4, locator: "Table 5" }
+  - code: societal.political_and_civic
+    label: { es: Daño político y cívico, en: Political and civic harm }
+    source: { ref: I4, locator: "Table 5" }
+    cset: harm to democratic norms
+  - code: societal.macro_socioeconomic
+    label: { es: Daño socioeconómico a gran escala, en: Macro socio-economic harm }
+    source: { ref: I4, locator: "Table 5" }
+  - code: societal.environmental
+    label: { es: Daño ambiental, en: Environmental harm }
+    source: { ref: I4, locator: "Table 5" }
+    cset: damage to property, infrastructure or the environment
+
+  # Tangible harms not covered by Shelby et al.: CSET, p. 12
+  - code: tangible
+    label: { es: Daño material, en: Tangible harm }
+    description:
+      es: Daño observable y verificable que no cubren las categorías anteriores.
+      en: Observable, verifiable harm not covered by the categories above.
+    source: { ref: I5, locator: "p. 12" }
+  - code: tangible.physical_health_or_safety
+    label: { es: Daño a la salud física o la seguridad, en: Harm to physical health or safety }
+    source: { ref: I5, locator: "p. 12" }
+    cset: harm to physical health or safety
+  - code: tangible.property_damage
+    label: { es: "Daño a bienes, infraestructura o medio ambiente", en: "Damage to property, infrastructure or the environment" }
+    source: { ref: I5, locator: "p. 12" }
+    cset: damage to property, infrastructure or the environment
+
+  - code: other
+    label: { es: Otro daño, en: Other harm }

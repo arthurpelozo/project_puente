@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  {# htmx must not inject styles or evaluate code: the CSP forbids both. #}
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true}'>
+  <title>{% block title %}Puente{% endblock %}</title>
+  <link rel="icon" href="{{ static('img/puente.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ static('css/puente.css') }}">
+  <script src="{{ static('vendor/htmx-2.0.11.min.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">{{ _("Saltar al contenido") }}</a>
+  <header class="site-header">
+    <img src="{{ static('img/puente.svg') }}" alt="" width="32" height="32">
+    <a class="site-name" href="/">Puente</a>
+    <span class="tag">{{ _("Prototipo") }}</span>
+  </header>
+  <main id="contenido">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>{{ _("Prototipo con datos ficticios. Código abierto.") }}</p>
+  </footer>
+</body>
+</html>
